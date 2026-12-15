@@ -1,0 +1,68 @@
+1. Contact Book Using Dictionary
+Aim: To create a contact book using a dictionary with options to add, search, update and delete contacts.
+Program
+contacts = {}def add_contact():    name = input("Enter contact name: ")    phone = input("Enter phone number: ")    contacts[name] = phone    print("Contact added successfully!")def search_contact():    name = input("Enter name to search: ")    if name in contacts:        print("Phone Number:", contacts[name])    else:        print("Contact not found!")def update_contact():    name = input("Enter name to update: ")    if name in contacts:        phone = input("Enter new phone number: ")        contacts[name] = phone        print("Contact updated successfully!")    else:        print("Contact not found!")def delete_contact():    name = input("Enter name to delete: ")    if name in contacts:        del contacts[name]        print("Contact deleted successfully!")    else:        print("Contact not found!")while True:    print("\n1. Add Contact")    print("2. Search Contact")    print("3. Update Contact")
+
+Output
+1. Add Contact
+2. Search Contact
+3. Update Contact
+4. Delete Contact
+5. Display Contacts
+6. Exit
+
+Enter your choice: 1
+Enter contact name: Arun
+Enter phone number: 9876543210
+Contact added successfully!
+
+Enter your choice: 1
+Enter contact name: Priya
+Enter phone number: 9876543211
+Contact added successfully!
+
+Enter your choice: 2
+Enter name to search: Arun
+Phone Number: 9876543210
+
+Enter your choice: 3
+Enter name to update: Arun
+Enter new phone number: 9876543212
+Contact updated successfully!
+
+Enter your choice: 5
+{'Arun': '9876543212', 'Priya': '9876543211'}
+
+Enter your choice: 4
+Enter name to delete: Priya
+Contact deleted successfully!
+
+Enter your choice: 6
+
+2. Word Counter from Text File
+Aim: To count the number of words, lines and characters in a text file.
+Program
+with open("sample.txt", "r") as file:    data = file.read()words = data.split()lines = data.splitlines()characters = len(data)print("Number of Words:", len(words))print("Number of Lines:", len(lines))print("Number of Characters:", characters)
+
+Input File (sample.txt)
+Python is easy to learn.
+Python is a programming language.
+
+Output
+Number of Words: 10
+Number of Lines: 2
+Number of Characters: 57
+
+3. JSON File Reader
+Aim: To load JSON data from a file and print the formatted output.
+Program
+import jsondata = {    "name": "Arun",    "age": 20,    "course": "Python",    "marks": 95}with open("student.json", "w") as file:    json.dump(data, file)with open("student.json", "r") as file:    student = json.load(file)print("Student Details:")print(json.dumps(student, indent=4))
+
+Output
+Student Details:
+{
+    "name": "Arun",
+    "age": 20,
+    "course": "Python",
+    "marks": 95
+}
