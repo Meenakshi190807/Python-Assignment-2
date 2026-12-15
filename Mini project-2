@@ -1,0 +1,54 @@
+Student Management System
+Aim: To develop a Student Management System using Python and CSV files to store student details permanently with options to add, delete and search student records.
+Program
+import csvimport osfilename = "students.csv"def add_student():    roll = input("Enter Roll Number: ")    name = input("Enter Student Name: ")    marks = input("Enter Marks: ")    file_exists = os.path.exists(filename)    with open(filename, "a", newline="") as file:        writer = csv.writer(file)        if not file_exists or os.path.getsize(filename) == 0:            writer.writerow(["Roll Number", "Name", "Marks"])        writer.writerow([roll, name, marks])    print("Student added successfully!")def search_student():    roll = input("Enter Roll Number to Search: ")    if os.path.exists(filename):        with open(filename, "r") as file:            reader = csv.reader(file)            next(reader, None)            for row in reader:                if row[0] == roll:                    print("Student Found!")                    print("Roll Number:", row[0])                    print("Name:", row[1])                    print("Marks:", row[2])
+
+Output
+===== STUDENT MANAGEMENT SYSTEM =====
+1. Add Student
+2. Search Student
+3. Delete Student
+4. Display Students
+5. Exit
+
+Enter your choice: 1
+Enter Roll Number: 101
+Enter Student Name: Arun
+Enter Marks: 90
+Student added successfully!
+
+Enter your choice: 1
+Enter Roll Number: 102
+Enter Student Name: Priya
+Enter Marks: 95
+Student added successfully!
+
+Enter your choice: 2
+Enter Roll Number to Search: 101
+Student Found!
+Roll Number: 101
+Name: Arun
+Marks: 90
+
+Enter your choice: 4
+['Roll Number', 'Name', 'Marks']
+['101', 'Arun', '90']
+['102', 'Priya', '95']
+
+Enter your choice: 3
+Enter Roll Number to Delete: 102
+Student deleted successfully!
+
+Enter your choice: 4
+['Roll Number', 'Name', 'Marks']
+['101', 'Arun', '90']
+
+Enter your choice: 5
+Thank you!
+
+CSV File (students.csv)
+After execution, the student details are stored permanently in the CSV file.
+Roll Number,Name,Marks
+101,Arun,90
+
+Result: Thus, the Contact Book, Word Counter, JSON File Reader and Student Management System were successfully implemented and executed using Python.
